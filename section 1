@@ -1,0 +1,189 @@
+Task 1: Hello Kotlin
+Write a function greet(name: String) that returns a greeting message:
+Hello, <name>!
+
+fun greet(name: String): String {
+    return "Hello, $name!"
+}
+
+
+Task 2: Swap Variables
+Write a program that swaps the values of two integer variables a and b using a temporary variable.
+
+fun main() {
+    var a = 5
+    var b = 10
+    println("Before swap: a = $a, b = $b")
+
+    val temp = a
+    a = b
+    b = temp
+
+    println("After swap: a = $a, b = $b")
+}
+
+Task 3: Temperature Converter
+Write a function toFahrenheit(c: Double) that converts Celsius to Fahrenheit using the formula:
+F = C * 9/5 + 32
+
+fun toFahrenheit(c: Double): Double {
+    return c * 9 / 5 + 32
+}
+
+
+Task 4: Even or Odd
+Write a function evenOrOdd(n: Int) that returns "Even" if the number is even, otherwise "Odd".
+
+fun evenOrOdd(n: Int): String {
+    return if (n % 2 == 0) "Even" else "Odd"
+}
+
+
+Task 5: Maximum of Three Numbers
+Write a function maxOfThree(a: Int, b: Int, c: Int) that returns the largest of the three numbers.
+
+fun maxOfThree(a: Int, b: Int, c: Int): Int {
+    return if (a >= b && a >= c) a
+    else if (b >= a && b >= c) b
+    else c
+}
+
+Task 6: Leap Year Check
+Write a function isLeap(year: Int) that returns true if the year is a leap year, otherwise false.
+
+fun isLeap(year: Int): Boolean {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)
+}
+
+Task 7: Grade to Letter
+Write a function letterGrade(score: Int) that returns the letter grade (A, B, C, D, F) based on the numeric score.
+
+fun letterGrade(score: Int): String {
+    return when (score) {
+        in 90..100 -> "A"
+        in 80..89 -> "B"
+        in 70..79 -> "C"
+        in 60..69 -> "D"
+        else -> "F"
+    }
+}
+
+Task 8: Summation 1..n
+Write a function sumTo(n: Int) that calculates the sum of numbers from 1 to n using a loop.
+
+fun sumTo(n: Int): Int {
+    var sum = 0
+    for (i in 1..n) {
+        sum += i
+    }
+    return sum
+}
+
+Task 9: Factorial
+Write a function factorial(n: Int) that returns the factorial value of n.
+
+fun factorial(n: Int): Long {
+    var result = 1L
+    for (i in 1..n) {
+        result *= i
+    }
+    return result
+}
+
+Task 10: Count Vowels
+Write a function countVowels(s: String) that returns the number of vowels (a, e, i, o, u) in the given string.
+
+fun countVowels(s: String): Int {
+    val vowels = "aeiouAEIOU"
+    var count = 0
+    for (ch in s) {
+        if (ch in vowels) count++
+    }
+    return count
+}
+
+Task 11: Reverse String
+Write a function reverse(s: String) that reverses the given string.
+
+fun reverse(s: String): String {
+    var rev = ""
+    for (i in s.length - 1 downTo 0) {
+        rev += s[i]
+    }
+    return rev
+}
+
+Task 12: Sum of Digits
+Write a function sumDigits(n: Int) that returns the sum of the digits of an integer.
+
+fun sumDigits(n: Int): Int {
+    var num = n
+    var sum = 0
+    while (num != 0) {
+        sum += num % 10
+        num /= 10
+    }
+    return sum
+}
+
+Task 13: Power Function
+Write a function power(base: Long, exp: Int) that calculates base raised to the power of exp using loops.
+
+fun power(base: Long, exp: Int): Long {
+    var result = 1L
+    for (i in 1..exp) {
+        result *= base
+    }
+    return result
+}
+
+Task 14: Simple Calculator
+Write a function calc(a: Double, op: Char, b: Double) that performs a basic arithmetic operation (+, -, *, /). Return null for invalid operations.
+
+fun calc(a: Double, op: Char, b: Double): Double? {
+    return when (op) {
+        '+' -> a + b
+        '-' -> a - b
+        '*' -> a * b
+        '/' -> if (b != 0.0) a / b else null
+        else -> null
+    }
+}
+
+Task 15: Count Words (No split)
+Write a function countWords(s: String) that counts the number of words in a string without using split.
+
+fun countWords(s: String): Int {
+    var count = 0
+    var inWord = false
+
+    for (ch in s) {
+        if (ch.isWhitespace()) {
+            inWord = false
+        } else if (!inWord) {
+            count++
+            inWord = true
+        }
+    }
+    return count
+}
+
+Task 16: Title Case Conversion
+Write a function toTitleCase(s: String) that capitalizes the first letter of each word and lowercases the remaining letters.
+
+fun toTitleCase(s: String): String {
+    val sb = StringBuilder()
+    var newWord = true
+
+    for (ch in s) {
+        if (ch.isWhitespace()) {
+            sb.append(ch)
+            newWord = true
+        } else {
+            if (newWord) sb.append(ch.uppercaseChar())
+            else sb.append(ch.lowercaseChar())
+            newWord = false
+        }
+    }
+    return sb.toString()
+}
